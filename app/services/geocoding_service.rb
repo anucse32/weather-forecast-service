@@ -1,5 +1,23 @@
 # frozen_string_literal: true
 
+# GeocodingService resolves a free-form address string into structured location
+# data, most importantly the postal (zip) code used as the cache key for forecasts.
+#
+# Uses WeatherAPI.com's search endpoint for location resolution, ensuring
+# consistent behavior with the weather data provider. Zip codes are extracted
+# from the original user input via pattern matching, since the search API
+# does not return postal codes.
+#
+# == Usage
+#   result = GeocodingService.call("1600 Pennsylvania Ave, Washington DC 20500")
+#   result.zip_code  # => "20500"
+#   result.city       # => "Washington"
+#
+# == Configuration
+#   Requires ENV["WEATHER_API_KEY"] to be set (same key used by WeatherService).
+#
+# == Error Handling
+#   Raises GeocodingService::ResolutionError when the address cannot be geocoded.
 class GeocodingService
   # Raised when an address cannot be resolved to a location.
   class ResolutionError < StandardError; end

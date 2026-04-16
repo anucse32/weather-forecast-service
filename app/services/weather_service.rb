@@ -1,6 +1,22 @@
 # frozen_string_literal: true
 
+# WeatherService fetches current conditions and extended forecast data from
+# WeatherAPI.com and maps the JSON response into domain objects (Forecast,
+# CurrentWeather, DailyForecast). It acts as an Adapter, isolating the
+# external API format from the rest of the application.
+#
+# == Usage
+#   forecast = WeatherService.call(query: "20500")
+#   forecast.current.temp_f  # => 72.0
+#   forecast.daily_forecasts # => [DailyForecast, ...]
+#
+# == Configuration
+#   Requires ENV["WEATHER_API_KEY"] to be set.
+#
+# == Error Handling
+#   Raises WeatherService::ApiError for API errors, timeouts, and connection failures.
 class WeatherService
+  # Raised when the WeatherAPI.com API returns an error.
   class ApiError < StandardError; end
 
   BASE_URL = "https://api.weatherapi.com"
