@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe WeatherService do
   # This is the actual full forecast_url: https://api.weatherapi.com/v1/forecast.json
   let(:forecast_url) { "#{WeatherService::BASE_URL}#{WeatherService::FORECAST_ENDPOINT}" }
-  
+
   let(:api_key) { "test_api_key_123" }
   let(:fixture_path) { Rails.root.join("spec/fixtures/weather_api_response.json") }
   let(:error_fixture_path) { Rails.root.join("spec/fixtures/weather_api_error_response.json") }

@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 # ForecastsController handles the forecast search page.
-# It accepts a GET request to /forecasts with an address parameter, delegates to 
+# It accepts a GET request to /forecasts with an address parameter, delegates to
 # ForecastLookupService, and renders the results inline. If the address is not present,
 # it renders the empty search form.
 class ForecastsController < ApplicationController
-  
   # GET /forecasts (also the root path)
-  # When the +address+ param is present, performs a lookup and renders results inline. 
+  # When the +address+ param is present, performs a lookup and renders results inline.
   # Otherwise, renders the empty search form.
   def index
     return unless params[:address].present?

@@ -11,7 +11,7 @@ whether data was served from cache or fetched live.
 | Layer       | Technology                                              |
 | ----------- | ------------------------------------------------------- |
 | Framework   | Rails 8.1                                               |
-| Ruby        | 3.2.7                                                   |
+| Ruby        | 3.3.7                                                   |
 | Weather API | [WeatherAPI.com](https://www.weatherapi.com/)           |
 | Geocoding   | [WeatherAPI.com](https://www.weatherapi.com/) search endpoint |
 | HTTP Client | Faraday                                                 |
@@ -26,7 +26,7 @@ whether data was served from cache or fetched live.
 
 ### Prerequisites
 
-- Ruby 3.2.7
+- Ruby 3.3.7
 - Bundler
 - A free API key from [WeatherAPI.com](https://www.weatherapi.com/signup.aspx)
 
