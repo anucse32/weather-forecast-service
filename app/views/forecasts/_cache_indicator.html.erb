@@ -1,0 +1,18 @@
+<%# Displays whether the forecast was served from cache or fetched live.
+     Requirement: "Display indicator if result is pulled from cache." %>
+<div class="flex justify-end mb-2">
+  <% if forecast.cached? %>
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+      <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+      Cached
+      <% if forecast.cached_at %>
+        <span class="text-green-500">&middot; <%= time_ago_in_words(forecast.cached_at) %> ago</span>
+      <% end %>
+    </span>
+  <% else %>
+    <span class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
+      <svg class="h-3 w-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+      Live
+    </span>
+  <% end %>
+</div>

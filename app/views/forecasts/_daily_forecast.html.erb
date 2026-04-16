@@ -1,0 +1,35 @@
+<%# Renders a single day within the extended forecast grid.
+     Shows date, condition icon, high/low temps, and rain chance. %>
+<div class="rounded-xl bg-white shadow-sm p-5 text-center hover:shadow-md transition">
+  <p class="text-sm font-semibold text-gray-500 uppercase mb-2">
+    <%= day.date.strftime("%A") %>
+  </p>
+  <p class="text-xs text-gray-400 mb-3"><%= day.date.strftime("%b %-d") %></p>
+
+  <% if day.condition_icon.present? %>
+    <%= image_tag day.condition_icon,
+                  alt: day.condition_text,
+                  class: "h-14 w-14 mx-auto mb-2",
+                  loading: "lazy" %>
+  <% end %>
+
+  <p class="text-sm text-gray-600 mb-3"><%= day.condition_text %></p>
+
+  <div class="flex justify-center gap-3 text-sm">
+    <span class="font-bold text-gray-800">
+      <span class="text-red-500">&uarr;</span> <%= day.high_f %>&deg;
+    </span>
+    <span class="font-bold text-gray-500">
+      <span class="text-blue-500">&darr;</span> <%= day.low_f %>&deg;
+    </span>
+  </div>
+
+  <% if day.chance_of_rain.to_i > 0 %>
+    <p class="text-xs text-blue-500 mt-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="inline h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M5.5 17a4.5 4.5 0 01-1.44-8.765 4.5 4.5 0 018.302-3.046 3.5 3.5 0 014.504 4.272A4 4 0 0115 17H5.5z" clip-rule="evenodd"/>
+      </svg>
+      <%= day.chance_of_rain %>% rain
+    </p>
+  <% end %>
+</div>

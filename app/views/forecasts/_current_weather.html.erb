@@ -1,0 +1,37 @@
+<%# Renders the current weather conditions as a prominent card.
+     Shows temperature, condition, feels-like, humidity, and wind. %>
+<div class="rounded-xl bg-white shadow-md p-6">
+  <div class="flex flex-col sm:flex-row items-center gap-6">
+    <%# Large temperature + condition icon %>
+    <div class="flex items-center gap-4">
+      <% if current.condition_icon.present? %>
+        <%= image_tag current.condition_icon,
+                      alt: current.condition_text,
+                      class: "h-20 w-20",
+                      loading: "lazy" %>
+      <% end %>
+      <div>
+        <p class="text-5xl font-extrabold text-gray-900"><%= current.temp_f %>&deg;F</p>
+        <p class="text-sm text-gray-500"><%= current.temp_c %>&deg;C</p>
+        <p class="text-lg font-medium text-gray-600 mt-1"><%= current.condition_text %></p>
+      </div>
+    </div>
+
+    <%# Detail stats %>
+    <div class="flex-1 grid grid-cols-3 gap-4 text-center sm:text-left">
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400">Feels Like</p>
+        <p class="text-lg font-semibold text-gray-800"><%= current.feels_like_f %>&deg;F</p>
+        <p class="text-xs text-gray-400"><%= current.feels_like_c %>&deg;C</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400">Humidity</p>
+        <p class="text-lg font-semibold text-gray-800"><%= current.humidity %>%</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-wide text-gray-400">Wind</p>
+        <p class="text-lg font-semibold text-gray-800"><%= current.wind_mph %> mph</p>
+      </div>
+    </div>
+  </div>
+</div>

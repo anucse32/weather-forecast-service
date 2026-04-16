@@ -1,0 +1,64 @@
+{
+    "location": {
+      "name": "Washington",
+      "region": "District of Columbia",
+      "country": "United States of America",
+      "lat": 38.9,
+      "lon": -77.04,
+      "tz_id": "America/New_York",
+      "localtime": "2026-04-14 12:00"
+    },
+    "current": {
+      "temp_f": 72.0,
+      "temp_c": 22.2,
+      "condition": {
+        "text": "Partly cloudy",
+        "icon": "//cdn.weatherapi.com/weather/64x64/day/116.png"
+      },
+      "wind_mph": 8.1,
+      "humidity": 55,
+      "feelslike_f": 72.0,
+      "feelslike_c": 22.2
+    },
+    "forecast": {
+      "forecastday": [
+        {
+          "date": "2026-04-14",
+          "day": {
+            "maxtemp_f": 78.0,
+            "mintemp_f": 58.0,
+            "condition": {
+              "text": "Partly cloudy",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/116.png"
+            },
+            "daily_chance_of_rain": 10
+          }
+        },
+        {
+          "date": "2026-04-15",
+          "day": {
+            "maxtemp_f": 75.0,
+            "mintemp_f": 55.0,
+            "condition": {
+              "text": "Sunny",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/113.png"
+            },
+            "daily_chance_of_rain": 0
+          }
+        },
+        {
+          "date": "2026-04-16",
+          "day": {
+            "maxtemp_f": 68.0,
+            "mintemp_f": 52.0,
+            "condition": {
+              "text": "Light rain",
+              "icon": "//cdn.weatherapi.com/weather/64x64/day/296.png"
+            },
+            "daily_chance_of_rain": 80
+          }
+        }
+      ]
+    }
+}
+  

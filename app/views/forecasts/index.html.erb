@@ -1,0 +1,67 @@
+<%# Search form -- always visible at the top of the page %>
+<section class="mb-8">
+  <%= form_with url: forecasts_path, method: :get, local: true, class: "flex flex-col sm:flex-row gap-3 items-stretch sm:items-end" do |f| %>
+    <div class="flex-1">
+      <label for="address" class="block text-sm font-medium text-gray-700 mb-1">
+        Enter an address, city, or zip code
+      </label>
+      <input
+        type="text"
+        name="address"
+        id="address"
+        value="<%= @address %>"
+        placeholder="e.g. 1600 Pennsylvania Ave, Washington DC 20500"
+        required
+        autofocus
+        class="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900
+               shadow-sm placeholder-gray-400 focus:border-blue-500 focus:ring-2
+               focus:ring-blue-200 focus:outline-none transition"
+      />
+      <p class="mt-1 text-xs text-gray-400">
+        For international locations, use city and country (e.g. "London, UK") instead of postal codes.
+      </p>
+    </div>
+    <button type="submit"
+            class="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white shadow-sm
+                   hover:bg-blue-700 focus:ring-2 focus:ring-blue-300 focus:outline-none
+                   transition whitespace-nowrap">
+      Get Forecast
+    </button>
+  <% end %>
+</section>
+
+<%# Flash alert for errors %>
+<% if flash[:alert] %>
+  <div class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700" role="alert">
+    <p class="text-sm font-medium"><%= flash[:alert] %></p>
+  </div>
+<% end %>
+
+<%# Forecast results -- only rendered when @forecast is present %>
+<% if @forecast %>
+  <%# Cache indicator badge %>
+  <%= render "cache_indicator", forecast: @forecast %>
+
+  <%# Location header %>
+  <div class="mb-6">
+    <h2 class="text-2xl font-bold text-gray-800">
+      <%= @forecast.location.city %><% if @forecast.location.state.present? %>, <%= @forecast.location.state %><% end %>
+    </h2>
+    <% if @forecast.location.zip_code.present? %>
+      <p class="text-sm text-gray-500">Zip: <%= @forecast.location.zip_code %></p>
+    <% end %>
+  </div>
+
+  <%# Current conditions card %>
+  <%= render "current_weather", current: @forecast.current %>
+
+  <%# Extended forecast cards %>
+  <% if @forecast.daily_forecasts.any? %>
+    <h3 class="text-lg font-semibold text-gray-700 mb-3 mt-8">3-Day Forecast</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <% @forecast.daily_forecasts.each do |day| %>
+        <%= render "daily_forecast", day: day %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>

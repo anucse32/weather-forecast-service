@@ -23,9 +23,22 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="bg-gradient-to-br from-sky-50 to-blue-100 min-h-screen">
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm">
+      <div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z" />
+        </svg>
+        <h1 class="text-xl font-bold text-gray-800 tracking-tight">Weather Forecast</h1>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-8">
       <%= yield %>
     </main>
+
+    <footer class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-gray-400">
+      Powered by <a href="https://www.weatherapi.com/" class="underline hover:text-gray-600" target="_blank" rel="noopener">WeatherAPI.com</a>
+    </footer>
   </body>
 </html>
